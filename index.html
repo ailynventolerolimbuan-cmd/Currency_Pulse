@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e18">
+  <title>CURRENCY PULSE | Economic Intelligence</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h2>CURRENCY<span>PULSE</span></h2>
+          <small>ECONOMIC INTELLIGENCE</small>
+        </div>
+      </div>
+
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a href="#overview" class="nav-link active">◈ &nbsp; Overview</a>
+        <a href="#exchange" class="nav-link">↗ &nbsp; Exchange rates</a>
+        <a href="#economy" class="nav-link">▥ &nbsp; Economic trends</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status-indicator"></div>
+        <div>
+          <strong>LIVE DATA CONNECTION</strong>
+          <small>Public API sources</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FINANCIAL DATA INTELLIGENCE / 01</p>
+          <h1>Market <span>Overview.</span></h1>
+          <p class="subtitle">Explore currency movements and economic performance.</p>
+        </div>
+
+        <button class="refresh-btn" id="refreshBtn">
+          ↻ <span>Refresh data</span>
+        </button>
+      </header>
+
+      <section class="control-panel" id="overview">
+        <div class="control-heading">
+          <div>
+            <span class="section-kicker">01 / CONFIGURATION</span>
+            <h3>Dashboard controls</h3>
+          </div>
+          <span class="live-tag"><i></i> API CONNECTED</span>
+        </div>
+
+        <div class="controls">
+          <label>
+            <span>BASE CURRENCY</span>
+            <select id="currencySelect">
+              <option value="PHP">PHP — Philippine Peso</option>
+              <option value="USD">USD — US Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="JPY">JPY — Japanese Yen</option>
+            </select>
+          </label>
+
+          <label>
+            <span>ECONOMY / COUNTRY</span>
+            <select id="countrySelect">
+              <option value="PH">Philippines</option>
+              <option value="US">United States</option>
+              <option value="JP">Japan</option>
+              <option value="DE">Germany</option>
+              <option value="GB">United Kingdom</option>
+              <option value="AU">Australia</option>
+            </select>
+          </label>
+
+          <label>
+            <span>HISTORY PERIOD</span>
+            <select id="periodSelect">
+              <option value="1">1 year</option>
+              <option value="3" selected>3 years</option>
+              <option value="5">5 years</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <div class="card-top">
+            <span>BASE CURRENCY</span>
+            <span class="card-icon">◉</span>
+          </div>
+          <h2 id="baseValue">PHP</h2>
+          <p>Selected exchange currency</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top">
+            <span>LATEST INFLATION</span>
+            <span class="card-icon gold">%</span>
+          </div>
+          <h2 id="inflationValue">--</h2>
+          <p id="inflationYear">Annual inflation rate</p>
+        </article>
+
+        <article class="summary-card">
+          <div class="card-top">
+            <span>GDP GROWTH</span>
+            <span class="card-icon">▥</span>
+          </div>
+          <h2 id="gdpValue">--</h2>
+          <p id="gdpYear">Annual GDP growth</p>
+        </article>
+      </section>
+
+      <div class="section-divider" id="exchange">
+        <span>02 / CURRENCY MARKETS</span>
+        <div></div>
+        <small>FRANKFURTER API</small>
+      </div>
+
+      <section class="chart-card">
+        <div class="chart-heading">
+          <div>
+            <span class="chart-number">FIG. 01</span>
+            <h3>Currency Exchange Movement</h3>
+            <p>Historical exchange rates against your selected base currency.</p>
+          </div>
+          <span class="unit-tag">RATE / DAY</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="exchangeChart"></canvas>
+        </div>
+        <div class="chart-footer">
+          <span>Source: Frankfurter API</span>
+          <span>Historical reference rates</span>
+        </div>
+      </section>
+
+      <div class="section-divider" id="economy">
+        <span>03 / ECONOMIC INDICATORS</span>
+        <div></div>
+        <small>WORLD BANK API</small>
+      </div>
+
+      <section class="economic-grid">
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <span class="chart-number">FIG. 02</span>
+              <h3>Inflation Rate</h3>
+              <p>Annual consumer price inflation.</p>
+            </div>
+            <span class="unit-tag">%</span>
+          </div>
+          <div class="chart-container small-chart">
+            <canvas id="inflationChart"></canvas>
+          </div>
+          <div class="chart-footer">
+            <span>World Bank</span>
+            <span>Annual data</span>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <span class="chart-number">FIG. 03</span>
+              <h3>GDP Growth</h3>
+              <p>Annual economic growth rate.</p>
+            </div>
+            <span class="unit-tag">%</span>
+          </div>
+          <div class="chart-container small-chart">
+            <canvas id="gdpChart"></canvas>
+          </div>
+          <div class="chart-footer">
+            <span>World Bank</span>
+            <span>Annual data</span>
+          </div>
+        </article>
+      </section>
+
+      <div id="loadingMessage" class="message">Loading financial data...</div>
+      <div id="errorMessage" class="error-message" role="alert"></div>
+
+      <footer>
+        <div class="footer-brand">CURRENCY PULSE <span>© 2026</span></div>
+        <p>Data sources: Frankfurter API · World Bank Open Data API</p>
+        <p>For educational and informational purposes.</p>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
