@@ -75,11 +75,12 @@ Open <http://localhost:8000/>. An internet connection is required for the APIs, 
 
 ## Submission links
 
-- **Live Vercel app:** Not deployed yet — replace this with the public Vercel URL.
-- **Public GitHub repository:** Add the public repository URL after pushing the project.
-- **Completed report:** Add the shareable report link.
-- **YouTube demo:** Add the public YouTube video link.
 
+- **Live Vercel app:** https://currencypulse-theta.vercel.app/
+- **Public GitHub repository:** https://github.com/ailynventolerolimbuan-cmd/Currency_Pulse
+- **Completed report:** https://docs.google.com/document/d/1nU_3hGFQ70VeFrPgXSHfS-o7f2jZlsgf/edit?usp=drivesdk&ouid=106512356711029747930&rtpof=true&sd=true
+- **YouTube demo:**
+https://youtube.com/shorts/9u45HqGmOHc?si=-PTYFONAyoYxgiU8
 ## Pre-submission checks
 
 - [ ] Open both example API URLs in a browser and inspect the response arrays and fields used by the charts.
